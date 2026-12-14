@@ -38,7 +38,7 @@ dependencies:
   flutter_platform_widgets:
     git:
       url: https://github.com/daniele-athome/flutter_platform_widgets.git
-      ref: 96a1a375549c3e01c6a817357953df0df9b0c332
+      ref: f8183b59f44225f94bf4016f0e33559d2e06381a
   fluttertoast: 10.0.3
   googleapis: 19.0.0
   googleapis_auth: 2.4.0

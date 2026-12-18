@@ -75,7 +75,7 @@ void main() async {
     return tester
         .widget<PagedListView<int, FlightLogItem>>(listFinder)
         .state
-        .items!
+        .items
         .length;
   }
 
@@ -118,7 +118,7 @@ void main() async {
       final listWidget = tester.widget<PagedListView<int, FlightLogItem>>(
         listFinder,
       );
-      expect(listWidget.state.items!.length, 20);
+      expect(listWidget.state.items.length, 20);
     });
 
     testWidgets('A new service instance reloads the list', (tester) async {

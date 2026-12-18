@@ -476,10 +476,10 @@ packages:
     dependency: "direct main"
     description:
       name: infinite_scroll_pagination
-      sha256: "087ef77fb7f367384adca2519bcd0ac64ca22aa1c5ef4069cbeca5ddc3a752df"
+      sha256: "75cb0585ce47ceb62deea22fd04cdb6846ad7730049d4a4b2da177c754466d03"
       url: "https://pub.dev"
     source: hosted
-    version: "5.2.0"
+    version: "6.0.0"
   integration_test:
     dependency: "direct dev"
     description: flutter

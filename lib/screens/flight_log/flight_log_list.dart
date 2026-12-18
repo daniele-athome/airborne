@@ -41,7 +41,7 @@ class FlightLogList extends StatelessWidget {
         onTryAgain: _refresh,
       );
 
-  Widget firstPageErrorIndicator(BuildContext context, Object? error) =>
+  Widget firstPageErrorIndicator(BuildContext context, Object error) =>
       FirstPageExceptionIndicator(
         title: AppLocalizations.of(context)!.flightLog_error_firstPageIndicator,
         message: getExceptionMessage(error),
@@ -70,9 +70,9 @@ class FlightLogList extends StatelessWidget {
             separatorBuilder: (context, index) => FlightLogListDivider(),
             builderDelegate: PagedChildBuilderDelegate<FlightLogItem>(
               itemBuilder: _buildListItem,
-              firstPageErrorIndicatorBuilder: (context) =>
-                  firstPageErrorIndicator(context, state.error),
-              newPageErrorIndicatorBuilder: (context) =>
+              firstPageErrorIndicatorBuilder: (context, error) =>
+                  firstPageErrorIndicator(context, error),
+              newPageErrorIndicatorBuilder: (context, error) =>
                   newPageErrorIndicator(context, fetchNextPage),
               noItemsFoundIndicatorBuilder: (context) =>
                   noItemsFoundIndicator(context),
@@ -88,9 +88,9 @@ class FlightLogList extends StatelessWidget {
               separatorBuilder: (context, index) => FlightLogListDivider(),
               builderDelegate: PagedChildBuilderDelegate<FlightLogItem>(
                 itemBuilder: _buildListItem,
-                firstPageErrorIndicatorBuilder: (context) =>
-                    firstPageErrorIndicator(context, state.error),
-                newPageErrorIndicatorBuilder: (context) =>
+                firstPageErrorIndicatorBuilder: (context, error) =>
+                    firstPageErrorIndicator(context, error),
+                newPageErrorIndicatorBuilder: (context, error) =>
                     newPageErrorIndicator(context, fetchNextPage),
                 noItemsFoundIndicatorBuilder: (context) =>
                     noItemsFoundIndicator(context),
@@ -293,10 +293,10 @@ class FlightLogListController extends PagingController<int, FlightLogItem> {
   var _firstTime = true;
 
   /// Hourmeter of the last logged flight. Null if not loaded yet or empty.
-  num? get lastEndHourMeter => items?.firstOrNull?.endHour;
+  num? get lastEndHourMeter => items.firstOrNull?.endHour;
 
   /// Whether the first page was loaded, even if empty.
-  bool get loaded => items != null;
+  bool get loaded => value.hasFetched;
 
   @override
   void refresh() {

@@ -47,17 +47,17 @@ void main() {
 
       controller.fetchNextPage();
       await pumpEventQueue();
-      expect(controller.items!.length, 2);
+      expect(controller.items.length, 2);
       expect(controller.hasNextPage, true);
 
       controller.fetchNextPage();
       await pumpEventQueue();
-      expect(controller.items!.length, 4);
+      expect(controller.items.length, 4);
 
       // no more data: the listing completes without another fetch
       controller.fetchNextPage();
       await pumpEventQueue();
-      expect(controller.items!.length, 4);
+      expect(controller.items.length, 4);
       expect(controller.hasNextPage, false);
       verify(service.fetchItems()).called(2);
       verify(service.reset()).called(1);
@@ -69,7 +69,7 @@ void main() {
 
       controller.fetchNextPage();
       await pumpEventQueue();
-      expect(controller.items!.map((item) => item.id), ['1', '0']);
+      expect(controller.items.map((item) => item.id), ['1', '0']);
       expect(controller.lastEndHourMeter, 1240);
     });
 
@@ -87,7 +87,7 @@ void main() {
 
       controller.fetchNextPage();
       await pumpEventQueue();
-      expect(controller.items!.length, 2);
+      expect(controller.items.length, 2);
       // the service cursor was reset again
       verify(service.reset()).called(2);
     });
@@ -122,7 +122,7 @@ void main() {
       failing = false;
       controller.fetchNextPage();
       await pumpEventQueue();
-      expect(controller.items!.length, 2);
+      expect(controller.items.length, 2);
       expect(controller.status, PagingStatus.ongoing);
     });
 
@@ -148,7 +148,7 @@ void main() {
       controller.fetchNextPage();
       await pumpEventQueue();
       expect(controller.error, null);
-      expect(controller.items!.length, 1);
+      expect(controller.items.length, 1);
     });
   });
 }

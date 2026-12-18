@@ -85,7 +85,7 @@ void main() async {
       final listWidget = tester.widget<PagedListView<int, FlightLogItem>>(
         listFinder,
       );
-      expect(listWidget.state.items!.length, 20);
+      expect(listWidget.state.items.length, 20);
 
       // check against golden
       await expectLater(

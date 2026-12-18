@@ -66,7 +66,7 @@ class _ActivitiesListState extends State<ActivitiesList> {
         onTryAgain: _refresh,
       );
 
-  Widget firstPageErrorIndicator(BuildContext context, Object? error) =>
+  Widget firstPageErrorIndicator(BuildContext context, Object error) =>
       FirstPageExceptionIndicator(
         title: AppLocalizations.of(context)!
             .activities_error_firstPageIndicator,
@@ -104,9 +104,9 @@ class _ActivitiesListState extends State<ActivitiesList> {
                 separatorBuilder: (context, index) => const SizedBox.shrink(),
                 builderDelegate: PagedChildBuilderDelegate<ActivityEntry>(
                   itemBuilder: _buildListItem,
-                  firstPageErrorIndicatorBuilder: (context) =>
-                      firstPageErrorIndicator(context, state.error),
-                  newPageErrorIndicatorBuilder: (context) =>
+                  firstPageErrorIndicatorBuilder: (context, error) =>
+                      firstPageErrorIndicator(context, error),
+                  newPageErrorIndicatorBuilder: (context, error) =>
                       newPageErrorIndicator(context, fetchNextPage),
                   noItemsFoundIndicatorBuilder: (context) =>
                       noItemsFoundIndicator(context),
@@ -131,9 +131,9 @@ class _ActivitiesListState extends State<ActivitiesList> {
             separatorBuilder: (context, index) => const SizedBox.shrink(),
             builderDelegate: PagedChildBuilderDelegate<ActivityEntry>(
               itemBuilder: _buildListItem,
-              firstPageErrorIndicatorBuilder: (context) =>
-                  firstPageErrorIndicator(context, state.error),
-              newPageErrorIndicatorBuilder: (context) =>
+              firstPageErrorIndicatorBuilder: (context, error) =>
+                  firstPageErrorIndicator(context, error),
+              newPageErrorIndicatorBuilder: (context, error) =>
                   newPageErrorIndicator(context, fetchNextPage),
               noItemsFoundIndicatorBuilder: (context) =>
                   noItemsFoundIndicator(context),
